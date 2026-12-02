@@ -1,0 +1,19 @@
+{
+  "name": "@learn-kit/table",
+  "version": "0.1.0",
+  "description": "learn-kit: a table of cells to learn by heart (rows and columns, each cell a form and the needs it waits on), where each cell stands for a learner by the levels of its needs and how much of the table is shown, the drill that asks its cells, filling it from shuffled tiles, and the columns that fit a width; no React, no Dexie, no subject.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**",
+    "!**/*.tsbuildinfo"
+  ]
+}

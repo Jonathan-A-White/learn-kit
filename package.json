@@ -1,7 +1,7 @@
 {
   "name": "learn-kit",
-  "version": "0.1.11",
-  "description": "The learning graph, levels, schedule, drills and learner profile shared by Lampas and Kestrel, as small framework-free libraries: @learn-kit/graph (nodes and needs, order, levels and a store, the frontier and the review schedule), @learn-kit/drill (the drill walk, forms, a sitting's mix and the placement), @learn-kit/learner (the learner profile, a goal and its scaffolding) and @learn-kit/recall (saying a text from memory: fold, the words of a text, matching what was said against a target, and which words a rung hides).",
+  "version": "0.1.12",
+  "description": "The learning graph, levels, schedule, drills and learner profile shared by Lampas and Kestrel, as small framework-free libraries: @learn-kit/graph (nodes and needs, order, levels and a store, the frontier and the review schedule), @learn-kit/drill (the drill walk, forms, a sitting's mix and the placement), @learn-kit/learner (the learner profile, a goal and its scaffolding), @learn-kit/recall (saying a text from memory: fold, the words of a text, matching what was said against a target, and which words a rung hides) and @learn-kit/table (a table of cells to learn by heart: where each cell stands, the drill, filling it from tiles, and the columns that fit a width).",
   "license": "MIT",
   "type": "module",
   "repository": {
@@ -35,6 +35,10 @@
       "types": "./packages/recall/dist/index.d.ts",
       "default": "./packages/recall/dist/index.js"
     },
+    "./table": {
+      "types": "./packages/table/dist/index.d.ts",
+      "default": "./packages/table/dist/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -43,7 +47,7 @@
     "!**/*.tsbuildinfo"
   ],
   "scripts": {
-    "build": "tsc -b packages/graph/tsconfig.build.json packages/drill/tsconfig.build.json packages/fresh/tsconfig.build.json packages/learner/tsconfig.build.json packages/recall/tsconfig.build.json",
+    "build": "tsc -b packages/graph/tsconfig.build.json packages/drill/tsconfig.build.json packages/fresh/tsconfig.build.json packages/learner/tsconfig.build.json packages/recall/tsconfig.build.json packages/table/tsconfig.build.json",
     "prepare": "npm run build",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",

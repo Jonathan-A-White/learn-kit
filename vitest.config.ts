@@ -9,6 +9,7 @@ export default defineConfig({
       'learn-kit/fresh': fileURLToPath(new URL('./packages/fresh/src/index.ts', import.meta.url)),
       'learn-kit/learner': fileURLToPath(new URL('./packages/learner/src/index.ts', import.meta.url)),
       'learn-kit/recall': fileURLToPath(new URL('./packages/recall/src/index.ts', import.meta.url)),
+      'learn-kit/table': fileURLToPath(new URL('./packages/table/src/index.ts', import.meta.url)),
     },
   },
   test: {
