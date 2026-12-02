@@ -16,6 +16,7 @@ Verdicts:
 
 - [Hand-built graphs, frontiers and schedulers](#hand-built-graphs-frontiers-and-schedulers)
 - [Seen questions and confirming a missed idea (`learn-kit/fresh`)](#seen-questions-and-confirming-a-missed-idea-learn-kitfresh)
+- [Paradigm tables (`learn-kit/table`)](#paradigm-tables-learn-kittable)
 - [Hits of the sweep that are not a graph, a frontier or a scheduler](#hits-of-the-sweep-that-are-not-a-graph-a-frontier-or-a-scheduler)
 - [The sweep](#the-sweep)
 
@@ -61,7 +62,7 @@ Each row of this table and the next is `| Where | Verdict | Why |`.
 | `lampas/src/data/grammar/goalProgress.ts:111` | covered | `learningNow` is `learning`, apart from leaving out the items of a group. |
 | `lampas/src/data/grammar/bridge.ts:109` | covered | `missingFoundations` is `below` filtered to the ideas not yet; the wording stays. |
 | `lampas/src/data/grammar/ideaSheet.ts:261` | covered | `taughtAt` is an idea and `below` of it. |
-| `lampas/src/data/paradigms/index.ts:61` | not-covered | `isAvailable` asks whether every idea a table cell names is within an extent; a cell is not a node, so this is glue over `levelsOf` that stays. |
+| `lampas/src/data/paradigms/index.ts:61` | covered | `isAvailable` asks whether every idea a table cell names is within an extent; a cell is not a node, and since `@learn-kit/table` 0.1.0 it is that package's `isAvailable` (see Paradigm tables below). |
 | `lampas/src/data/grammar/gradedVerses.ts:47` | not-covered | `ideaMet` is the same test for a verse: glue over the levels, not a graph. |
 | `lampas/src/data/db.ts:403` | covered | The `GrammarLevel` row (level, since, how) is `NodeState`; Lampas writes a `GraphStore` over its table. |
 | `lampas/src/data/db.ts:786` | not-covered | The v21 upgrade that left one idea at the frontier is a one-time change of Lampas's own tables. |
@@ -137,6 +138,45 @@ and the asking.
 | `lampas/src/review/moreItems.ts:54` | covered | `LOW_KEPT` is `STOCK_LOW_WATER` (2), and `keepStocked` (line 121), called when a drill, a Review round or Prove it opens and when a kept item is served, is `opened` and `served`; `rightAfterMiss` is the trigger for the 'to-confirm' verdict. |
 | `lampas/src/data/repositories/fetchedItems.ts:31` | covered | `saveFetchedItems` keeps an idea's newest `MAX_KEPT` (6) after the ones kept: `topUp` and `STOCK_CAP`. The kept list in the settings store is the app's `StockStore`. |
 | `lampas/src/data/repositories/fetchedItems.ts:51` | covered | `takeFetchedItems` serves the oldest kept item once and drops one already asked: `take` of a `createStock` stock, given the ledger as `fresh`. `countFetchedItems` (line 43) and `listUnseenFetched` (line 73) are `count`. `takeAllFetched` (line 80) and the `served` set behind `isFreshQuestion` (line 17) stay in Lampas. |
+
+## Paradigm tables (`learn-kit/table`)
+
+Added with `@learn-kit/table` 0.1.0 (mw-g2cslw4.1). Line numbers here are as Lampas stood on 2026-12-02. The kit holds the pure core: the
+shape, the standing, the Drill, Fill the table and the layout. Lampas keeps its tables' data, its languages, its labels and its screen. A
+kit cell names `needs` where a Lampas cell names `ideas`, and the kit's `Levels` maps a need to its `Level` where Lampas's maps an idea to
+`{ level }`, so Lampas reads the kit through a thin wrapper.
+
+| Where | Verdict | Why |
+| --- | --- | --- |
+| `lampas/src/data/paradigms/types.ts:18` | covered | `ParadigmCell` is `Cell` (form, needs, absent); `lang`, `tags` and `own` are Lampas's and ride on its own cell type, which every kit function hands back. |
+| `lampas/src/data/paradigms/types.ts:32` | covered | `ParadigmColumn` is `Column` (label, short, group). |
+| `lampas/src/data/paradigms/types.ts:40` | covered | `ParadigmRow` is `Row` (label, group, cells). |
+| `lampas/src/data/paradigms/types.ts:48` | covered | `Paradigm` is `Table` (id, name, columns, rows); `about`, `ideas`, `tier` and `ownText` stay in Lampas. |
+| `lampas/src/data/grammar/extent.ts:7` | covered | `GrammarExtent` is `Extent`, and `EXTENTS` (line 10), `DEFAULT_EXTENT` (line 13) and `isExtent` (line 18) are the same. |
+| `lampas/src/data/grammar/extent.ts:16` | not-covered | `EXTENT_LABELS` are the words each app draws (Any, Solid and frontier, Solid only); the app keeps them. |
+| `lampas/src/data/grammar/extent.ts:21` | covered | `withinExtent`, the one rule, the same. |
+| `lampas/src/data/paradigms/index.ts:69` | covered | `Levels`, a lookup by id; the kit's value is the `Level` itself, not a row holding one. |
+| `lampas/src/data/paradigms/index.ts:72` | covered | `isAvailable`, the same, over a cell's needs. |
+| `lampas/src/data/paradigms/index.ts:80` | covered | `CellStanding` is `Standing`, and `standingOf` (line 82) is the same: open, notYet, outside or locked. |
+| `lampas/src/data/paradigms/index.ts:89` | covered | `cellsOf`, the same. |
+| `lampas/src/data/paradigms/index.ts:92` | covered | `availableCount`, the same; `availableText` (line 99) is Lampas's words and stays. |
+| `lampas/src/data/paradigms/index.ts:105` | covered | `cellName`, the same. |
+| `lampas/src/data/paradigms/index.ts:111` | covered | `missingIdeas` is `missingNeeds`. |
+| `lampas/src/data/paradigms/drill.ts:7` | covered | `Drill` and `Score` (line 20), the same. |
+| `lampas/src/data/paradigms/drill.ts:33` | not-covered | `drillOf`, `forgetDrill` and `forgetDrills` keep the drills per table in a map while the page lives; a kit drill is a value, so the app keeps that map. |
+| `lampas/src/data/paradigms/drill.ts:41` | covered | `startRun` and `revealCell` (line 46), taking the drill where Lampas took the table's id. |
+| `lampas/src/data/paradigms/drill.ts:54` | covered | `gradeCell` and `markMissWritten` (line 63), taking the drill. |
+| `lampas/src/data/paradigms/drill.ts:69` | covered | `scoreOf` and `drillMissed` (line 76), the same. |
+| `lampas/src/data/paradigms/fill.ts:10` | covered | `shownCells`, the same. |
+| `lampas/src/data/paradigms/fill.ts:17` | covered | `Tile`, `Fill` (line 22) and `FillScore` (line 38), the same. |
+| `lampas/src/data/paradigms/fill.ts:48` | covered | `startFill`, the random passed in, its shuffle the kit's own. |
+| `lampas/src/data/paradigms/fill.ts:64` | covered | `tileFits`, `fillOf` (line 70) and `placeTile` (line 76), the same. |
+| `lampas/src/data/paradigms/fill.ts:84` | covered | `slipWritten`, `showTheRest` (line 87) and `fillScore` (line 93), the same. |
+| `lampas/src/data/paradigms/layout.ts:8` | covered | `LABEL_REM` is the `labelRem` of `DEFAULT_SIZING`. |
+| `lampas/src/data/paradigms/layout.ts:28` | not-covered | `tableDirection` (right to left for a Hebrew table) and `formRem` (line 31, a form's width by its script) are Lampas's; it passes them as its `Sizing`. |
+| `lampas/src/data/paradigms/layout.ts:38` | covered | `greekRemOf` is `formSizeOf`. |
+| `lampas/src/data/paradigms/layout.ts:43` | covered | `columnNeedRem`, with the app's `Sizing` as its last argument. |
+| `lampas/src/data/paradigms/layout.ts:63` | covered | `columnsThatFit` and `blocksOf` (line 70), the width passed in. |
 
 ## Hits of the sweep that are not a graph, a frontier or a scheduler
 
