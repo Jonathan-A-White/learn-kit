@@ -16,7 +16,8 @@ npm ci --no-audit --no-fund && npm run lint && npm run typecheck && npm test && 
 - test: `npm test` (the packages' tests, `check:personal`, and the smoke below)
 - build: `npm run build` (each package to its own `dist/`)
 - smoke: `npm run smoke` (`scripts/consumer-smoke.sh`) installs the repo by commit into a scratch app and imports
-  `learn-kit/graph`; `npm test` runs it too. It needs the network or a warm npm cache; `LEARN_KIT_SKIP_SMOKE=1` skips it offline.
+  `learn-kit/graph`, `learn-kit/drill`, `learn-kit/fresh`, `learn-kit/learner`, `learn-kit/recall` and `learn-kit/table`;
+  `npm test` runs it too. It needs the network or a warm npm cache; `LEARN_KIT_SKIP_SMOKE=1` skips it offline.
 
 ## Rules
 
@@ -26,5 +27,5 @@ npm ci --no-audit --no-fund && npm run lint && npm run typecheck && npm test && 
 - **Strict TypeScript and ESM.** Relative imports end in `.js`.
 - **A test first, a changelog line.** A change to a package's behaviour adds an entry, newest first, to that package's
   `CHANGELOG.md` and raises its version in `package.json` and `package-lock.json`.
-- **Entry points** are mapped in the root `package.json` `exports` (`learn-kit/graph`) onto `packages/*/dist`; add the
+- **Entry points** are mapped in the root `package.json` `exports` (`learn-kit/graph`, `learn-kit/drill`, and so on for each package) onto `packages/*/dist`; add the
   build, typecheck, vitest alias and smoke check for a new package in the same change.
